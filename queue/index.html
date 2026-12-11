@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Rip Queue · Chimney Challenge</title>
+<meta name="description" content="One b*ng rip for every follower. Drop your @ and you're in line. 21+ only.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChimneyGriff">
+<meta property="og:title" content="The Rip Queue · Chimney Challenge">
+<meta property="og:description" content="One b*ng rip for every follower. Drop your @ and you're in line. 21+ only.">
+<meta property="og:url" content="https://chimneygriff.com/queue/">
+<meta property="og:image" content="https://chimneygriff.com/queue/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ECEFF1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C0D0F'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23FF5B36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=DotGothic16&display=swap">
+<style>
+/* The Rip Queue look (Nov 26 2026): one short column, an LED board with two numbers,
+   a red ticket button. The sign-up form now lives on the page itself. */
+:root{
+  --ground:#ECEFF1;
+  --panel:#FFFFFF;
+  --sunk:#E1E5E8;
+  --ink:#15181B;
+  --ink-2:#56606A;
+  --rule:#CDD3D8;
+  --ticket:#C2352A;
+  --ticket-ink:#FFF6F2;
+  --ticket-shadow:rgba(122,32,22,.22);
+  --board:#0C0D0F;
+  --board-dot:rgba(255,255,255,.045);
+  --board-rule:#26292D;
+  --board-shadow:rgba(12,13,15,.28);
+  --led:#FF5B36;
+  --led-soft:#C9533A;
+  --led-glow:rgba(255,91,54,.45);
+  --focus:#1B5FD9;
+  --display:"Anton","Impact","Haettenschweiler","Arial Narrow Bold",sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --label:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --dot:"DotGothic16",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#111316;--panel:#1A1D21;--sunk:#16191C;--ink:#ECEFF2;--ink-2:#9BA4AD;--rule:#2C3137;
+    --ticket:#CF4236;--ticket-ink:#FFF6F2;--ticket-shadow:rgba(0,0,0,.45);
+    --board:#060708;--board-dot:rgba(255,255,255,.05);--board-rule:#23262A;--board-shadow:rgba(0,0,0,.5);
+    --led:#FF6440;--led-soft:#CE5A3E;--led-glow:rgba(255,100,64,.5);--focus:#7DA8FF;
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:max(22px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(48px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:22px}
+
+.top{display:flex;flex-direction:column;gap:6px}
+.eyebrow{margin:0;font-family:var(--label);font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--ticket);text-decoration:none;align-self:flex-start}
+.title{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(46px,14vw,80px);line-height:.9;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+.lede{margin:6px 0 0;max-width:40ch;color:var(--ink-2);font-size:18px;line-height:1.45}
+
+.board{display:flex;flex-direction:column;gap:14px;padding:20px 18px 18px;border-radius:18px;background-color:var(--board);background-image:radial-gradient(var(--board-dot) 1px,transparent 1.4px);background-size:7px 7px;color:var(--led);box-shadow:0 14px 34px var(--board-shadow)}
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cell{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cell+.cell{padding-left:14px;border-left:1px solid var(--board-rule)}
+.led-label{font-family:var(--dot);font-size:14px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:var(--led-soft)}
+.led-num{font-family:var(--dot);font-size:clamp(44px,14vw,104px);line-height:1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-shadow:0 0 20px var(--led-glow);transition:text-shadow .3s}
+.led-num.bump{animation:bump .9s ease-out}
+@keyframes bump{0%{text-shadow:0 0 44px var(--led),0 0 12px var(--led)}100%{text-shadow:0 0 20px var(--led-glow)}}
+.bar{height:10px;border-radius:999px;background:var(--board-rule);overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:inherit;background:var(--led);box-shadow:0 0 12px var(--led-glow);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+
+.btn{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border:1px solid transparent;border-radius:12px;font-family:var(--label);font-weight:700;font-size:17px;line-height:1.1;letter-spacing:.08em;text-transform:uppercase;text-align:center;text-decoration:none;cursor:pointer;transition:transform .08s,filter .15s}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.field:focus-visible,.tick input:focus-visible,a:focus-visible,.linkish:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn-cta{width:100%;min-height:62px;font-size:22px;background:var(--ticket);color:var(--ticket-ink);box-shadow:0 12px 28px var(--ticket-shadow)}
+.btn-main{width:100%;background:var(--ink);color:var(--ground)}
+.btn-quiet{width:100%;background:transparent;color:var(--ink);border-color:var(--rule)}
+@media (hover:hover){.btn:not([disabled]):hover{filter:brightness(1.08)}}
+.fine{margin:0;color:var(--ink-2);font-size:14px;line-height:1.5}
+
+/* the form, in the same panel style as the old "update the numbers" box */
+.control{display:flex;flex-direction:column;gap:14px;padding:18px 16px 20px;border-radius:18px;background:var(--sunk);border:1px solid var(--rule)}
+.control-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.control-head h2{margin:0;font-family:var(--display);font-weight:400;font-size:28px;line-height:1;letter-spacing:.01em;text-transform:uppercase}
+.meta{font-family:var(--label);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.lab{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:14px;font-weight:600;color:var(--ink-2)}
+.field{display:block;width:100%;min-width:0;min-height:52px;padding:12px 14px;border-radius:12px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font-size:17px;line-height:1.35}
+.field::placeholder{color:var(--ink-2);opacity:.55}
+.field[aria-invalid="true"]{border-color:var(--ticket);box-shadow:0 0 0 1px var(--ticket)}
+.at-wrap{position:relative;display:block}
+.at-wrap .at{position:absolute;left:14px;top:50%;transform:translateY(-52%);font-weight:700;font-size:17px;color:var(--ink);pointer-events:none}
+.at-wrap .field{padding-left:32px}
+.hint{margin:-6px 0 0;color:var(--ink-2);font-size:14px;font-weight:500}
+.tick{display:flex;gap:12px;align-items:flex-start;font-size:16px;font-weight:600;line-height:1.35;color:var(--ink);cursor:pointer}
+.tick input{-webkit-appearance:none;appearance:none;flex:none;width:26px;height:26px;margin:-1px 0 0;border-radius:8px;border:2px solid var(--ink);background:var(--panel);display:grid;place-items:center;cursor:pointer}
+.tick input:checked{background:var(--ticket);border-color:var(--ticket)}
+.tick input:checked::after{content:"";width:7px;height:13px;border:solid var(--ticket-ink);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.tick input[aria-invalid="true"]{border-color:var(--ticket);box-shadow:0 0 0 2px var(--ticket)}
+.tick.quiet{color:var(--ink-2);font-weight:500;font-size:15px}
+.err{margin:0;min-height:0;color:var(--ticket);font-weight:700;font-size:15px}
+.err:empty{display:none}
+.hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+
+/* after signing up: a ticket with their @ on it */
+.done{display:flex;flex-direction:column;gap:18px}
+.ticket{--stub:50px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--stub);background:var(--ticket);color:var(--ticket-ink);border-radius:16px;box-shadow:0 14px 30px var(--ticket-shadow);animation:print .6s cubic-bezier(.2,1.2,.3,1) both}
+.ticket::before,.ticket::after{content:"";position:absolute;right:calc(var(--stub) - 11px);width:22px;height:22px;border-radius:50%;background:var(--ground)}
+.ticket::before{top:-11px}
+.ticket::after{bottom:-11px}
+@keyframes print{from{transform:translateY(-14px) rotate(-1.5deg);opacity:0}to{transform:none;opacity:1}}
+.ticket-main{padding:18px 18px 20px;min-width:0}
+.ticket-main small{display:block;font-family:var(--label);font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.who{display:block;margin-top:6px;font-family:var(--display);font-size:clamp(34px,11vw,58px);line-height:1;overflow-wrap:anywhere}
+.ticket-sub{display:block;margin-top:10px;font-family:var(--label);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.ticket-stub{display:flex;align-items:center;justify-content:center;border-left:2px dashed rgba(255,246,242,.55)}
+.ticket-stub span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--label);font-weight:700;font-size:14px;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.done-copy{margin:0;font-size:18px;line-height:1.45;color:var(--ink)}
+.done-copy span{color:var(--ink-2)}
+.linkish{align-self:center;background:none;border:0;padding:6px;color:var(--ink-2);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+.foot{margin:0;padding-top:12px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot a{color:inherit}
+
+@media (prefers-reduced-motion: reduce){
+  .ticket,.led-num.bump{animation:none}
+  .bar span{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Chimney Challenge</p>
+    <h1 class="title">The Rip Queue</h1>
+    <p class="lede">One b*ng rip for every follower. I got a lot to go. Drop your @ and you're in line. When it's your turn, your @ goes on screen with your rip.</p>
+  </header>
+
+  <section class="board" id="board" aria-label="The numbers" hidden>
+    <div class="tally">
+      <div class="cell"><span class="led-label">Signed up</span><span class="led-num" id="n-signed">0</span></div>
+      <div class="cell"><span class="led-label">Ripped</span><span class="led-num" id="n-ripped">0</span></div>
+    </div>
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+  </section>
+
+  <form class="control" id="join" novalidate>
+    <div class="control-head"><h2>Get in line</h2><span class="meta">21+ only</span></div>
+
+    <label class="lab" for="f-ig">Your Instagram
+      <span class="at-wrap"><span class="at" aria-hidden="true">@</span><input class="field" id="f-ig" name="ig" type="text" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" placeholder="yourhandle" required aria-describedby="h-ig"></span>
+    </label>
+    <p class="hint" id="h-ig">Your own @. It goes on screen.</p>
+
+    <label class="lab" for="f-first">First name
+      <input class="field" id="f-first" name="first" type="text" autocomplete="given-name" maxlength="40" required>
+    </label>
+
+    <label class="lab" for="f-email">Email
+      <input class="field" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" required aria-describedby="h-email">
+    </label>
+    <p class="hint" id="h-email">So I can tell you when your rip is up.</p>
+
+    <label class="tick"><input type="checkbox" id="f-age" required> I'm 21 or older</label>
+    <label class="tick quiet"><input type="checkbox" id="f-other"> Also email me about other stuff I've got going on</label>
+
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="f-site" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <p class="err" id="err" role="alert" aria-live="assertive"></p>
+    <button class="btn btn-cta" type="submit" id="go">Sign up for a rip</button>
+    <p class="fine">21+ only. Your email stays with me. Never sold, never shared. You get the shoutout, I take the rip.</p>
+  </form>
+
+  <section class="done" id="done" hidden aria-live="polite">
+    <div class="ticket" role="img" id="ticket" aria-label="Your ticket">
+      <div class="ticket-main">
+        <small>This rip is for</small>
+        <span class="who" id="who">@you</span>
+        <span class="ticket-sub">You're in the queue</span>
+      </div>
+      <div class="ticket-stub" aria-hidden="true"><span>Admit one rip</span></div>
+    </div>
+    <p class="done-copy">I'll email you when your rip is up.</p>
+
+    <section class="control" aria-labelledby="w-h">
+      <div class="control-head"><h2 id="w-h">While you wait</h2></div>
+      <p class="done-copy">Come find me on NugVue.</p>
+      <a class="btn btn-cta" href="https://www.nugvue.com/join/chimneygriff" target="_blank" rel="noopener">Get NugVue</a>
+    </section>
+
+    <a class="btn btn-main" href="https://www.instagram.com/chimneygriff/" target="_blank" rel="noopener noreferrer">Follow @chimneygriff</a>
+    <button class="btn btn-quiet" type="button" id="share">Send the queue to a friend</button>
+    <button class="linkish" type="button" id="again">Not you? Sign someone else up</button>
+  </section>
+
+  <p class="foot"><span id="fresh"></span><a href="https://www.instagram.com/chimneygriff/" target="_blank" rel="noopener noreferrer">@chimneygriff</a></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var CONFIG = {
+    // Answers go into the "Chimney Challenge sign-ups" sheet through the Dec 6 Google Form.
+    formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSfUp0bDox7OvWkS3vS5GjBToCmFBsfD2aXPylJo3GlfvUsbiA/formResponse',
+    fields: {
+      ig: 'entry.86685008',
+      first: 'entry.463394937',
+      email: 'entry.86226939',
+      age: 'entry.1670068196',
+      notify: 'entry.901901155',
+      other: 'entry.2049172673'
+    },
+    answers: {
+      age: "I'm 21 or older",
+      notify: 'Email me when my rip is posted',
+      other: "Also email me about other stuff I've got going on"
+    },
+    // The two numbers on the board. A published copy of one small tab of the sheet that holds only
+    // these two counts (signed_up, ripped). No names or emails are ever published. Empty = show 0s.
+    countsUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ1ffUa9BH8KvI5R1b2aAAKSje--wQhZFNNl3ymNo_SwJ4Mm4NNW2n-7JIGSgMWcMSDk4CEkg6rRDbe/pub?gid=1556942302&single=true&output=csv',
+    shareUrl: 'https://chimneygriff.com/queue/'
+  };
+
+  var host = location.hostname;
+  var LOCAL = host === '' || host === 'localhost' || host === '127.0.0.1';
+  var params = new URLSearchParams(location.search);
+  var LIVE = !LOCAL || params.has('send');     // a local copy never sends anything unless ?send is added
+  var DEMO = LOCAL && params.has('demo');      // sample numbers, local screenshots only
+  var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function $(id) { return document.getElementById(id); }
+  var state = { signed: 0, ripped: 0, live: false };
+
+  /* ---------- the board ---------- */
+  function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
+  function countTo(el, from, to, ms) {
+    if (REDUCED || from === to) { el.textContent = fmt(to); return; }
+    var t0 = null;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(from + (to - from) * e));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function drawBoard(prev) {
+    prev = prev || { signed: 0, ripped: 0 };
+    countTo($('n-signed'), prev.signed, state.signed, 900);
+    countTo($('n-ripped'), prev.ripped, state.ripped, 900);
+    var share = state.signed > 0 ? Math.min(100, state.ripped / state.signed * 100) : 0;
+    $('bar').style.width = share + '%';
+  }
+  function parseCsvLine(line) {
+    var out = [], cur = '', q = false;
+    for (var i = 0; i < line.length; i++) {
+      var c = line[i];
+      if (q) { if (c === '"' && line[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+      else if (c === '"') q = true; else if (c === ',') { out.push(cur); cur = ''; } else cur += c;
+    }
+    out.push(cur);
+    return out.map(function (s) { return s.trim().toLowerCase(); });
+  }
+  function readCounts(text) {
+    if (!text) return null;
+    var lines = text.trim().split(/\r?\n/);
+    if (lines.length < 2) return null;
+    var head = parseCsvLine(lines[0]), row = parseCsvLine(lines[1]);
+    var s = parseInt(String(row[head.indexOf('signed_up')] || '').replace(/[^\d]/g, ''), 10);
+    var r = parseInt(String(row[head.indexOf('ripped')] || '').replace(/[^\d]/g, ''), 10);
+    if (!(s >= 0) || !(r >= 0)) return null;
+    return { signed: s, ripped: Math.min(r, s) };
+  }
+  function loadCounts() {
+    if (DEMO) return Promise.resolve({ signed: 248, ripped: 60 });
+    if (!CONFIG.countsUrl) return Promise.resolve(null);
+    return fetch(CONFIG.countsUrl, { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.text() : null; })
+      .then(readCounts)
+      .catch(function () { return null; });
+  }
+
+  /* ---------- the form ---------- */
+  function cleanHandle(raw) {
+    var s = String(raw || '').trim();
+    var m = s.match(/instagram\.com\/([A-Za-z0-9._]+)/i);
+    if (m) s = m[1];
+    return s.replace(/^@+/, '').replace(/\s+/g, '').toLowerCase();
+  }
+  function setErr(msg, el) {
+    $('err').textContent = msg || '';
+    ['f-ig', 'f-first', 'f-email', 'f-age'].forEach(function (id) { $(id).removeAttribute('aria-invalid'); });
+    if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); }
+  }
+  function remember(h) { try { localStorage.setItem('rq-joined', JSON.stringify({ h: h, at: Date.now() })); } catch (e) {} }
+  function recall() { try { var x = JSON.parse(localStorage.getItem('rq-joined') || 'null'); return x && x.h ? x.h : null; } catch (e) { return null; } }
+  function forget() { try { localStorage.removeItem('rq-joined'); } catch (e) {} }
+
+  function send(d) {
+    if (!LIVE) return new Promise(function (ok) { setTimeout(ok, 600); });   // local preview: pretend
+    var body = new URLSearchParams();
+    body.append(CONFIG.fields.ig, d.ig);
+    body.append(CONFIG.fields.first, d.first);
+    body.append(CONFIG.fields.email, d.email);
+    body.append(CONFIG.fields.age, CONFIG.answers.age);
+    body.append(CONFIG.fields.notify, CONFIG.answers.notify);
+    if (d.other) body.append(CONFIG.fields.other, CONFIG.answers.other);
+    body.append('fvv', '1');
+    body.append('pageHistory', '0');
+    var post = fetch(CONFIG.formAction, { method: 'POST', mode: 'no-cors', body: body });
+    var timeout = new Promise(function (_, no) { setTimeout(function () { no(new Error('timeout')); }, 15000); });
+    return Promise.race([post, timeout]);
+  }
+
+  // Long @names shrink to stay on one line; only a name too long even at the smallest size wraps.
+  function fitWho() {
+    var el = $('who');
+    if ($('done').hidden) return;
+    el.style.fontSize = '';
+    el.style.whiteSpace = 'nowrap';
+    el.style.overflowWrap = 'normal';
+    var size = parseFloat(getComputedStyle(el).fontSize), guard = 0;
+    while (el.scrollWidth > el.clientWidth && size > 18 && guard++ < 40) {
+      size -= 2;
+      el.style.fontSize = size + 'px';
+    }
+    if (el.scrollWidth > el.clientWidth) { el.style.whiteSpace = ''; el.style.overflowWrap = ''; }
+  }
+
+  function showDone(handle, fresh) {
+    $('who').textContent = '@' + handle;
+    $('ticket').setAttribute('aria-label', 'Ticket: this rip is for @' + handle + '. You are in the queue.');
+    $('join').hidden = true;
+    $('done').hidden = false;
+    fitWho();
+    if (fresh && state.live) {
+      var prev = { signed: state.signed, ripped: state.ripped };
+      state.signed += 1;
+      drawBoard(prev);
+      var n = $('n-signed'); n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump');
+    }
+    if (fresh) window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
+  }
+  function showForm() {
+    $('done').hidden = true;
+    $('join').hidden = false;
+    $('f-ig').value = ''; $('f-first').value = ''; $('f-email').value = '';
+    $('f-age').checked = false; $('f-other').checked = false;
+    setErr('');
+    $('f-ig').focus();
+  }
+
+  $('join').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var go = $('go');
+    if (go.disabled) return;
+    var ig = cleanHandle($('f-ig').value);
+    var first = $('f-first').value.trim();
+    var email = $('f-email').value.trim();
+    if (!ig) return setErr('Drop your Instagram @.', $('f-ig'));
+    if (!/^[a-z0-9._]{1,30}$/.test(ig)) return setErr("That doesn't look like an Instagram @.", $('f-ig'));
+    if (!first) return setErr('Need your first name.', $('f-first'));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setErr('That email looks off.', $('f-email'));
+    if (!$('f-age').checked) return setErr('21+ only. Tick the box if that is you.', $('f-age'));
+    setErr('');
+    if ($('f-site').value) { showDone(ig, true); return; }   // a bot filled the hidden box: act normal, send nothing
+    go.disabled = true;
+    go.textContent = 'Saving your spot';
+    send({ ig: ig, first: first, email: email, other: $('f-other').checked }).then(function () {
+      remember(ig);
+      showDone(ig, true);
+    }, function () {
+      setErr("That didn't go through. Check your signal and tap again.");
+    }).then(function () {
+      go.disabled = false;
+      go.textContent = 'Sign up for a rip';
+    });
+  });
+
+  $('again').addEventListener('click', function () { forget(); showForm(); });
+  window.addEventListener('resize', fitWho);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWho);
+
+  $('share').addEventListener('click', function () {
+    var b = $('share');
+    var data = { title: 'The Rip Queue', text: 'Get in line for a rip from @chimneygriff', url: CONFIG.shareUrl };
+    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+    var done = function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = 'Send the queue to a friend'; }, 2500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(CONFIG.shareUrl).then(done, function () {});
+  });
+
+  /* ---------- start ---------- */
+  // The board only shows real numbers: it stays hidden until the counts load, and hides again if they can't.
+  var board = $('board');
+  board.hidden = !(DEMO || CONFIG.countsUrl);
+  var known = recall();
+  if (DEMO && params.get('ticket')) known = cleanHandle(params.get('ticket'));   // screenshots only
+  if (known) showDone(known, false);
+  drawBoard();
+  loadCounts().then(function (c) {
+    if (!c) { board.hidden = true; return; }
+    var prev = { signed: state.signed, ripped: state.ripped };
+    state.signed = Math.max(c.signed, state.signed);
+    state.ripped = c.ripped;
+    state.live = true;
+    drawBoard(prev);
+    if (!DEMO) $('fresh').textContent = 'Numbers update every few minutes.';
+  });
+})();
+</script>
+</body>
+</html>
