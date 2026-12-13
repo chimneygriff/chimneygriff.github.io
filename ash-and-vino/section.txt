@@ -1,0 +1,132 @@
+<style>/* this page brings its own top, so the shop's empty header, currency and bag stay out of the way */
+body:has(.av) header.header,body:has(.av) #header,body:has(.av) .header-wrapper{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+.av{--wine:#4a1527;--deep:#2c0b17;--cream:#f7eddc;--paper:#fdf8ee;--ember:#ff7a4d;--ink:#24121a;background:var(--paper);color:var(--ink);font:400 18px/1.55 "Josefin Sans",Avenir,"Helvetica Neue",sans-serif;text-align:left;-webkit-font-smoothing:antialiased}
+.av *{box-sizing:border-box}
+.av img{display:block;max-width:100%}
+.av p{margin:0;font:inherit;color:inherit}
+.av h1,.av h2,.av h3{margin:0;font-family:"Yeseva One",Georgia,serif;font-weight:400;color:inherit;letter-spacing:0;text-transform:none}
+.av a{color:inherit}
+.av-wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+/* hero */
+.av-hero{background:var(--wine);color:var(--cream);display:grid;grid-template-columns:1.08fr .92fr;min-height:min(86vh,860px);overflow:hidden}
+.av-say{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(40px,6vw,96px) clamp(20px,5vw,80px);gap:clamp(20px,2.6vw,34px)}
+.av-lock{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,1.6vw,26px);width:100%}
+.av-lock img:first-child{width:clamp(88px,12vw,178px);height:auto}
+.av-lock img:last-child{width:clamp(190px,27vw,410px);height:auto;margin-bottom:clamp(14px,2vw,34px)}
+.av p.av-tag{font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(13px,1.15vw,17px);line-height:1.4}
+.av p.av-lede{font-size:clamp(19px,1.5vw,23px);line-height:1.5;max-width:27em}
+.av-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.av-btn{display:inline-flex;align-items:center;min-height:50px;padding:13px 28px 10px;border-radius:999px;border:2px solid var(--cream);font-weight:700;font-size:17px;line-height:1.2;text-decoration:none!important;color:var(--cream)!important;transition:background-color .2s,color .2s,transform .2s}
+.av-btn.on{background:var(--cream);color:var(--wine)!important}
+.av-btn:hover{background:var(--ember);border-color:var(--ember);color:var(--deep)!important}
+.av-btn:active{transform:translateY(2px)}
+.av a:focus-visible,.av button:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+.av-pic{position:relative;min-height:420px}
+.av-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.av-nav{position:absolute;top:26px;left:0;right:0;display:flex;justify-content:center;gap:clamp(18px,2.4vw,38px);font-weight:600;font-size:17px}
+.av-nav a{text-decoration:none!important;color:var(--cream)!important;padding:8px 2px;border-bottom:2px solid transparent}.av-nav a:hover{border-color:var(--ember)}
+/* list */
+.av-list{padding:clamp(56px,7vw,104px) 0 clamp(40px,5vw,72px)}
+.av-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 40px;margin-bottom:clamp(26px,3.4vw,48px)}
+.av-head h2{font-size:clamp(42px,6vw,84px);line-height:1;color:var(--wine)}
+.av .av-head p{max-width:26em;font-size:20px}
+.av-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(30px,3.4vw,52px) clamp(16px,2.2vw,34px)}
+.av-two{grid-template-columns:repeat(2,1fr)}
+.av-card{min-width:0}
+.av-shot{position:relative;overflow:hidden;border-radius:6px;background:var(--cream);aspect-ratio:4/5}
+.av-two .av-shot{aspect-ratio:1.25/1}
+.av-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.av-shot.m img{object-fit:contain;padding:7%}
+.av-two .av-shot img{object-fit:contain;mix-blend-mode:multiply;padding:0}
+.av-card:hover .av-shot>img:first-child{transform:scale(1.03)}
+.av-shot .b{opacity:0;background:var(--cream)}
+.av-shot .b.m{object-fit:contain;padding:7%}
+.av-shot.flip .b{opacity:1}
+.av-flip{position:absolute;right:12px;bottom:12px;z-index:2;border:0;cursor:pointer;background:var(--cream);color:var(--wine);font:700 15px/1 "Josefin Sans",sans-serif;padding:14px 18px 11px;min-height:44px;border-radius:999px;transition:background-color .2s}
+.av-flip:hover{background:var(--ember);color:var(--deep)}
+.av-row{display:flex;align-items:baseline;gap:10px;margin-top:16px}
+.av-row h3{font-size:clamp(22px,2vw,29px);line-height:1.15}
+.av-row i{flex:1;border-bottom:2px dotted color-mix(in srgb,var(--wine) 45%,transparent);transform:translateY(-5px);min-width:18px}
+.av-row b{font-weight:600;font-size:18px;color:var(--wine)}
+.av .av-card>p{margin-top:4px;font-size:18px}
+/* lady */
+.av-lady{background:var(--deep);color:var(--cream);margin:clamp(26px,4vw,56px) 0}
+.av-lady .av-wrap{display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:clamp(26px,5vw,84px);padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
+.av-lady .big{border-radius:6px;overflow:hidden;aspect-ratio:4/5}
+.av-lady .big img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.av-lady h2{font-size:clamp(40px,5.4vw,78px);line-height:1.02}
+.av .av-lady .t p{margin-top:18px;font-size:clamp(19px,1.5vw,22px);max-width:24em}
+.av-lady .small{width:min(330px,64%);margin-top:30px;border-radius:6px;aspect-ratio:4/5;object-fit:cover}
+.av-lady .av-row{max-width:24em;margin-top:26px}
+.av-lady .av-row i{border-color:rgba(247,237,220,.45)}.av-lady .av-row b{color:var(--cream)}
+/* about */
+.av-about{background:var(--cream);padding:clamp(56px,7vw,104px) 0}
+.av-about .av-wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,6vw,96px);align-items:center}
+.av-about img{width:clamp(120px,17vw,236px);height:auto}
+.av-about h2{font-size:clamp(34px,4.2vw,60px);line-height:1.06;color:var(--wine);max-width:15em}
+.av .av-about p{margin-top:18px;max-width:34em;font-size:clamp(19px,1.45vw,21px)}
+.av-about a{font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px}
+@media (max-width:860px){
+.av-hero{grid-template-columns:1fr;min-height:0}
+.av-pic{order:-1;min-height:0;aspect-ratio:4/4.3}
+.av-pic img{object-position:50% 14%}
+.av-say{padding:34px 22px 46px}.av-nav{display:none}
+.av-grid{grid-template-columns:repeat(2,1fr);gap:30px 14px}
+.av-grid:not(.av-two)>.av-card:first-child{grid-column:1/-1}
+.av-grid:not(.av-two)>.av-card:first-child .av-shot{aspect-ratio:1/1.05}
+.av p.av-tag{font-size:12.5px;letter-spacing:.15em}
+.av-row{gap:6px;margin-top:12px}.av-row h3{font-size:20px}.av-row b{font-size:16px}.av .av-card>p{font-size:16.5px;line-height:1.4}
+.av-flip{right:8px;bottom:8px;padding:13px 14px 10px;font-size:14px}
+.av-lady .av-wrap{grid-template-columns:1fr}
+.av-lady .small{display:none}
+.av-about .av-wrap{grid-template-columns:1fr}
+}
+@media (max-width:400px){.av-row i{display:none}.av-row{justify-content:space-between}}
+@media (prefers-reduced-motion:reduce){.av *{transition:none!important}}
+</style>
+<div class="av">
+ <section class="av-hero">
+  <div class="av-say">
+   <nav class="av-nav" aria-label="Page"><a href="#av-list">Shirts</a><a href="#av-about">About</a><a href="#dibs">First dibs</a><a href="https://www.instagram.com/ashandvino/" target="_blank" rel="noopener">Instagram</a></nav>
+   <h1 class="av-lock" aria-label="Ash &amp; Vino"><img src="https://chimneygriff.github.io/ash-and-vino/img/mark-cream.svg" alt="" width="320" height="406"><img src="https://chimneygriff.github.io/ash-and-vino/img/script-cream.svg" alt="Ash &amp; Vino" width="481" height="242"></h1>
+   <p class="av-tag">The simple pleasures in life</p>
+   <p class="av-lede">Button ups for people who like a glass of wine and a joint.</p>
+   <div class="av-btns"><a class="av-btn on" href="#av-list">See the shirts</a><a class="av-btn" href="#dibs">Get first dibs</a></div>
+  </div>
+  <div class="av-pic"><img src="https://chimneygriff.github.io/ash-and-vino/img/hero.webp" alt="Man in the Burn Baby Burn shirt smoking a joint next to a bottle of wine" width="1200" height="1800" fetchpriority="high"></div>
+ </section>
+ <section class="av-list" id="av-list">
+  <div class="av-wrap">
+   <div class="av-head"><h2>The list</h2><p>Every piece we've made. Nothing's for sale yet, but it's on the way back.</p></div>
+   <div class="av-grid">
+    <article class="av-card"><div class="av-shot"><img src="https://chimneygriff.github.io/ash-and-vino/img/burn.webp" alt="Burn Baby Burn shirt, cream with burnt edges" loading="lazy"><img class="b m" src="https://chimneygriff.github.io/ash-and-vino/img/burn-back.webp" alt="Back of the Burn Baby Burn shirt" loading="lazy"><button class="av-flip" type="button" data-a="See the back" data-b="See the front">See the back</button></div><div class="av-row"><h3>Burn Baby Burn</h3><i></i><b>soon</b></div><p>Cream, with the edges burnt.</p></article>
+    <article class="av-card"><div class="av-shot"><img src="https://chimneygriff.github.io/ash-and-vino/img/cabernet.webp" alt="Cabernet and Cann shirt, burgundy with wine glasses and leaves" loading="lazy"></div><div class="av-row"><h3>Cabernet and Cann</h3><i></i><b>soon</b></div><p>Burgundy. Wine glasses and weed leaves.</p></article>
+    <article class="av-card"><div class="av-shot"><img src="https://chimneygriff.github.io/ash-and-vino/img/gardener.webp" alt="The Gardener shirt, coral with nugs hidden in the flowers" loading="lazy"></div><div class="av-row"><h3>The Gardener</h3><i></i><b>soon</b></div><p>Coral, with nugs hiding in the flowers.</p></article>
+   </div>
+  </div>
+  <div class="av-lady"><div class="av-wrap">
+   <div class="big"><img src="https://chimneygriff.github.io/ash-and-vino/img/lady-back-full.webp" alt="Back of The Lady's Man shirt: a woman with flaming orange hair and sunglasses, smoking" loading="lazy" width="1200" height="1800"></div>
+   <div class="t"><h2>The Lady's Man</h2><p>Black and white stripes and a butterfly up front. Then you turn around, and there she is.</p><img class="small" src="https://chimneygriff.github.io/ash-and-vino/img/lady.webp" alt="Front of The Lady's Man shirt with a yellow butterfly on the chest" loading="lazy"><div class="av-row"><h3>The shirt</h3><i></i><b>soon</b></div></div>
+  </div></div>
+  <div class="av-wrap">
+   <div class="av-grid">
+    <article class="av-card"><div class="av-shot"><img src="https://chimneygriff.github.io/ash-and-vino/img/whiskey.webp" alt="Whiskey Please shirt, gold and orange swirls" loading="lazy"></div><div class="av-row"><h3>Whiskey Please</h3><i></i><b>soon</b></div><p>Goes down smooth. Swirls and yellow flowers.</p></article>
+    <article class="av-card"><div class="av-shot"><img src="https://chimneygriff.github.io/ash-and-vino/img/fire.webp" alt="Fire Squad shirt, peach and mint with a coral collar" loading="lazy"><img class="b" src="https://chimneygriff.github.io/ash-and-vino/img/fire-2.webp" alt="Close-up of the leaf and 20XX Fire Squad on the chest" loading="lazy"><button class="av-flip" type="button" data-a="Up close" data-b="Back out">Up close</button></div><div class="av-row"><h3>Fire Squad</h3><i></i><b>soon</b></div><p>Peach and mint, leaf on the chest.</p></article>
+    <article class="av-card"><div class="av-shot m"><img src="https://chimneygriff.github.io/ash-and-vino/img/know.webp" alt="They Don't Know shirt, deep blue floral with hidden nugs" loading="lazy"></div><div class="av-row"><h3>They Don't Know</h3><i></i><b>soon</b></div><p>Looks like flowers. It's nugs.</p></article>
+   </div>
+   <div class="av-grid av-two" style="margin-top:clamp(30px,3.4vw,52px)">
+    <article class="av-card"><div class="av-shot"><img src="https://chimneygriff.github.io/ash-and-vino/img/ladyshorts.webp" alt="The Lady's Man shorts, striped with a yellow butterfly" loading="lazy"></div><div class="av-row"><h3>The Lady's Man shorts</h3><i></i><b>soon</b></div><p>Same stripes, same butterfly.</p></article>
+    <article class="av-card"><div class="av-shot"><img src="https://chimneygriff.github.io/ash-and-vino/img/whiskeyshorts.webp" alt="Whiskey Please shorts, brown with big yellow flowers" loading="lazy"></div><div class="av-row"><h3>Whiskey Please shorts</h3><i></i><b>soon</b></div><p>Whiskey brown, big yellow flowers.</p></article>
+   </div>
+  </div>
+ </section>
+ <section class="av-about" id="av-about"><div class="av-wrap">
+  <img src="https://chimneygriff.github.io/ash-and-vino/img/mark-wine.svg" alt="" width="320" height="406" loading="lazy">
+  <div><h2>Cannabis, wine and a good shirt</h2><p>We make button ups for the creatives, enthusiasts and connoisseurs who are into both. The prints are by Perry Porter, a painter and rapper known for his paint and sip events.</p><p>So pour a glass, light one up, or just come vibe with us. We're excited you're here.</p><p>Follow along at <a href="https://www.instagram.com/ashandvino/" target="_blank" rel="noopener">@ashandvino</a>. Ash &amp; Vino is a <a href="https://linktr.ee/chimneygriff" target="_blank" rel="noopener">chimneygriff</a> brand.</p></div>
+ </div></section>
+</div>
+<script>
+document.querySelectorAll('.av-flip').forEach(function(b){b.addEventListener('click',function(){var s=b.parentNode,on=s.classList.toggle('flip');b.textContent=on?b.dataset.b:b.dataset.a;});});
+</script>
