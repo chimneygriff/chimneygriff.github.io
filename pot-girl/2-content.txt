@@ -67,14 +67,14 @@
 </div>
 <div class="pg-card">
 <h3 class="pg-f">Apply to the collective</h3>
-<p>Send us a quick note with your first name, your Instagram or TikTok, and what you’re into:</p>
+<p>DM @chimneygriff on Instagram with your first name and what you’re into:</p>
 <ul>
 <li>Modeling and content</li>
 <li>Designing merch</li>
 <li>Writing</li>
 <li>Hosting seshes</li>
 </ul>
-<a class="pg-btn" href="/contact">Send my application</a>
+<a class="pg-btn" href="https://ig.me/m/chimneygriff">DM @chimneygriff</a>
 </div>
 </div>
 </section>
@@ -83,7 +83,7 @@
 <h2 class="pg-h2 pg-f" id="pg-faq-title">Good questions</h2>
 <div class="pg-qs">
 <details open><summary>Can I buy something yet?</summary><p>Not yet. Everything’s up so you can pick your favorites. <a href="#dibs">Get on the list</a> and you’ll hear first when the shop opens.</p></details>
-<details><summary>How do sizes run?</summary><p>Every product page has its own size chart, so you can check your fit before you order.</p></details>
+<details><summary>How do sizes run?</summary><p>Every shirt, hoodie and hat has a size guide on its page, so you can check your fit.</p></details>
 <details><summary>Do you sell weed?</summary><p>No. We make clothes and accessories only.</p></details>
 <details><summary>How do I become a Pot Girl?</summary><p><a href="#join">Apply here</a>. If it’s a fit, we’ll write you back.</p></details>
 </div>
