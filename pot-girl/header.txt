@@ -1,6 +1,7 @@
 <style>
 .tile__prices,.product-info__prices,.sticky-add-to-cart,sticky-add-to-cart,.header__icons a[href="/cart"]{display:none!important}
 .pg-dibs{margin-top:12px}
+.product-info__out-of-stock-label{font-weight:700}
 </style>
 <script>
 /* Buying is off for now: "Sold Out" reads "Coming soon" and prices are hidden. Delete this block when the shop opens. */
@@ -15,7 +16,7 @@ new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterD
 document.addEventListener('DOMContentLoaded',function(){
 try{var s=window.fourthwallTheme.strings;s.soldOut=s.outOfStock=label;s.soldOutSuffix=' - '+label}catch(e){}
 fix(document.body);
-var c=document.querySelector('.product-info__cta-main');
+var c=document.querySelector('.product-info__cta');
 if(c&&!document.querySelector('.pg-dibs')){var a=document.createElement('a');a.className='button button--primary button--large button--expand pg-dibs';a.href='/#dibs';a.textContent='Get first dibs';c.appendChild(a)}
 })
 })();
