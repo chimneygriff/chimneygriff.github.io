@@ -1,0 +1,93 @@
+<div class="pg">
+<section class="pg-band pg-summer" id="summer" aria-labelledby="pg-summer-title">
+<div class="pg-wrap">
+<p class="pg-kicker">Dropping summer ’27</p>
+<h2 class="pg-h2 pg-f" id="pg-summer-title">The Pot Girl Summer line</h2>
+<p class="pg-lead">New pieces from the original Pot Girl Summer art, coming next summer. Get on the list and you’ll see them first.</p>
+<div class="pg-stks">
+<figure class="pg-stk" style="--r:-2.5deg;--bg:#fff"><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/3f1a7320103a68fe40d9d0eb6b407e79_c71218979dc6.webp" width="661" height="720" loading="lazy" alt="A smiling rain cloud over a sunflower garden, ringed by Always growing, always loving, always blazing, with PGSUMMER underneath"><figcaption>PG Summer</figcaption></figure>
+<figure class="pg-stk" style="--r:1.8deg;--bg:#ffd6ea"><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/97797ee7af45e7f4d5a030fabaeb28d7_32e5e5f311a5.webp" width="545" height="720" loading="lazy" alt="Sunny the smiling sunflower pot inside Pot Girl Summer lettering"><figcaption>Pot Girl Summer</figcaption></figure>
+<figure class="pg-stk" style="--r:-1.2deg;--bg:#fff"><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/497b6203af6b4d8c02456e2cda9c7603_973dab45b4ac.webp" width="720" height="573" loading="lazy" alt="The three Pot Girls lined up above Pot Girl Summer lettering"><figcaption>The summer trio</figcaption></figure>
+</div>
+<a class="pg-btn pg-alt" href="#dibs">Get first dibs</a>
+</div>
+</section>
+<section class="pg-band pg-girls" id="girls" aria-labelledby="pg-girls-title">
+<div class="pg-wrap">
+<h2 class="pg-h2 pg-f" id="pg-girls-title">Meet the Pot Girls</h2>
+<p class="pg-lead">Three little plants who are always growing, always loving and always blazing. Pick your girl.</p>
+<div class="pg-girls-grid">
+<div class="pg-girl"><div class="pg-orb" style="background:#fff0be"><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/4049ee8deebf2e40d9f0df0599669d08_8caf12929507.webp" width="499" height="700" loading="lazy" alt="Sunny, a smiling green pot with a sunflower"></div><div><h3 class="pg-f">Sunny</h3><p>The main character. Shows up glowing and leaves everyone glowing.</p></div></div>
+<div class="pg-girl"><div class="pg-orb" style="background:#ffd6ea"><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/ea5bd9e38f8206ddd712e502c84e51ec_904e56f174bd.webp" width="446" height="700" loading="lazy" alt="Vera, a happy blue pot with aloe"></div><div><h3 class="pg-f">Vera</h3><p>Aloe in a blue pot. Keeps it chill and heals the group chat.</p></div></div>
+<div class="pg-girl"><div class="pg-orb" style="background:#ddf2cc"><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/d47a4d3cab9a5902f1e2c0f5e55b27e5_31fe38b4ed33.webp" width="459" height="700" loading="lazy" alt="Fern, a winking yellow pot with a fern"></div><div><h3 class="pg-f">Fern</h3><p>Always down, always winking, never tells.</p></div></div>
+</div>
+</div>
+</section>
+<section class="pg-band pg-look" aria-labelledby="pg-look-title">
+<div class="pg-wrap">
+<h2 class="pg-stamp" id="pg-look-title">Support your local pot girls</h2>
+<p class="pg-lead">From our first drop.</p>
+<div class="pg-pols">
+<figure class="pg-pol" style="--r:-2deg"><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/a2d48876b2001089583a5c573bfe1e5b_42bbc8418962.webp" width="577" height="900" loading="lazy" alt="Model wearing the Pot Girl Crewneck"><figcaption>Pot Girl Crewneck</figcaption></figure>
+<figure class="pg-pol" style="--r:1.5deg"><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/4aa2316396adede5c13718cbf71ff9de_7475ec70d2b7.webp" width="600" height="900" loading="lazy" alt="Model wearing the Support Your Pot Girl Hoodie"><figcaption>Support Your Pot Girl Hoodie</figcaption></figure>
+<figure class="pg-pol" style="--r:-1deg"><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/2c0714d7510d6d7cb3ea1977b8abed72_15d2c507f08f.webp" width="675" height="900" loading="lazy" alt="Model wearing the Claim What’s Yours Crewneck"><figcaption>Claim What’s Yours Crewneck</figcaption></figure>
+<figure class="pg-pol" style="--r:2deg"><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/4ad50dec477bdd90be923df6371eac6c_58775aed0e70.webp" width="840" height="900" loading="lazy" alt="Model wearing the Pot Girl Tee"><figcaption>Pot Girl Tee</figcaption></figure>
+<figure class="pg-pol" style="--r:1.2deg"><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/3960aae2ae5b9d9fef2ecc2ddd393c0e_620192909449.webp" width="600" height="900" loading="lazy" alt="Model wearing the Pot Girl Baby Tee"><figcaption>Pot Girl Baby Tee</figcaption></figure>
+<figure class="pg-pol" style="--r:-1.8deg"><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/afe603921649dbfd2702973872274676_8c116431898c.webp" width="675" height="900" loading="lazy" alt="Model carrying the Support Your Pot Girl Tote"><figcaption>Support Your Pot Girl Tote</figcaption></figure>
+<figure class="pg-pol" style="--r:2.2deg"><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/2eec5c3e1861923615595c70cdb4454a_c077b06337e1.webp" width="600" height="900" loading="lazy" alt="Model wearing the Pot Girl Tee"><figcaption>Pot Girl Tee</figcaption></figure>
+<figure class="pg-pol" style="--r:-1.2deg"><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/866e395efc99eb48661d6b4ccb011484_bce5166dc06e.webp" width="600" height="900" loading="lazy" alt="Model wearing the Support Your Pot Girl Hoodie"><figcaption>Support Your Pot Girl Hoodie</figcaption></figure>
+</div>
+</div>
+</section>
+<section class="pg-band pg-about" id="about" aria-labelledby="pg-about-title">
+<div class="pg-wrap pg-split pg-flip">
+<div>
+<h2 class="pg-h2 pg-f" id="pg-about-title">Calling all pot girls</h2>
+<p>We started Pot Girl Collective because of three things we kept noticing.</p>
+<ul class="pg-truths">
+<li>Most weed merch is made for guys.</li>
+<li>Cute, discreet stoner clothes for women are hard to find.</li>
+<li>Finding other girls who smoke, and actually hanging out with them, shouldn’t be this hard.</li>
+</ul>
+<p>So we made the pot girls. Wear them loud, wear them discreet, and come find your people. Cheers to growing and glowing together.</p>
+</div>
+<img class="pg-art" src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/67458c19b03d09dcd502ae50dcb68bfc_4a35f75e5ddf.webp" width="863" height="900" loading="lazy" alt="A smiling rain cloud over a sunflower garden, ringed by the words Always growing, always loving, always blazing, Pot Girl Collective">
+</div>
+</section>
+<section class="pg-band pg-join" id="join" aria-labelledby="pg-join-title">
+<div class="pg-wrap pg-split">
+<div>
+<h2 class="pg-h2 pg-f" id="pg-join-title">Become a Pot Girl</h2>
+<p class="pg-lead">We’re putting together a crew of girls who rep the brand for real. Send us a note now and we’ll talk before the shop opens.</p>
+<ol class="pg-steps">
+<li><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/ea5bd9e38f8206ddd712e502c84e51ec_904e56f174bd.webp" alt="" width="64" height="64" loading="lazy"><span><b>Apply</b>Tell us who you are and where you post.</span></li>
+<li><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/4049ee8deebf2e40d9f0df0599669d08_8caf12929507.webp" alt="" width="64" height="64" loading="lazy"><span><b>Hear back</b>If it’s a fit, we’ll write you back.</span></li>
+<li><img src="https://storage.googleapis.com/popshopprod-shop-renderer-creators-assets/resources/715b3a69-f22b-4990-a2cb-513973b3e7f6/d47a4d3cab9a5902f1e2c0f5e55b27e5_31fe38b4ed33.webp" alt="" width="64" height="64" loading="lazy"><span><b>Rep the drop</b>Wear it, post it, bring your friends.</span></li>
+</ol>
+</div>
+<div class="pg-card">
+<h3 class="pg-f">Apply to the collective</h3>
+<p>Send us a quick note with your first name, your Instagram or TikTok, and what you’re into:</p>
+<ul>
+<li>Modeling and content</li>
+<li>Designing merch</li>
+<li>Writing</li>
+<li>Hosting seshes</li>
+</ul>
+<a class="pg-btn" href="/contact">Send my application</a>
+</div>
+</div>
+</section>
+<section class="pg-band pg-faq" id="faq" aria-labelledby="pg-faq-title">
+<div class="pg-wrap">
+<h2 class="pg-h2 pg-f" id="pg-faq-title">Good questions</h2>
+<div class="pg-qs">
+<details open><summary>Can I buy something yet?</summary><p>Not yet. Everything’s up so you can pick your favorites. <a href="#dibs">Get on the list</a> and you’ll hear first when the shop opens.</p></details>
+<details><summary>How do sizes run?</summary><p>Every product page has its own size chart, so you can check your fit before you order.</p></details>
+<details><summary>Do you sell weed?</summary><p>No. We make clothes and accessories only.</p></details>
+<details><summary>How do I become a Pot Girl?</summary><p><a href="#join">Apply here</a>. If it’s a fit, we’ll write you back.</p></details>
+</div>
+</div>
+</section>
+<div id="dibs"></div>
+</div>

@@ -1,0 +1,22 @@
+<style>
+.tile__prices,.product-info__prices,.sticky-add-to-cart,sticky-add-to-cart,.header__icons a[href="/cart"]{display:none!important}
+.pg-dibs{margin-top:12px}
+</style>
+<script>
+/* Buying is off for now: "Sold Out" reads "Coming soon" and prices are hidden. Delete this block when the shop opens. */
+(function(){
+var re=/sold\s*out|out of stock/i,label='Coming soon';
+function fix(n){
+if(n.nodeType===3){var p=n.parentNode;if(p&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)&&re.test(n.data))n.data=n.data.replace(re,label);return}
+if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.nodeName))return;
+var w=document.createTreeWalker(n,4),t;while(t=w.nextNode())fix(t)
+}
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(fix)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+document.addEventListener('DOMContentLoaded',function(){
+try{var s=window.fourthwallTheme.strings;s.soldOut=s.outOfStock=label;s.soldOutSuffix=' - '+label}catch(e){}
+fix(document.body);
+var c=document.querySelector('.product-info__cta-main');
+if(c&&!document.querySelector('.pg-dibs')){var a=document.createElement('a');a.className='button button--primary button--large button--expand pg-dibs';a.href='/#dibs';a.textContent='Get first dibs';c.appendChild(a)}
+})
+})();
+</script>
