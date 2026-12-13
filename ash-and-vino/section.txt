@@ -1,5 +1,3 @@
-<style>/* this page brings its own top, so the shop's empty header, currency and bag stay out of the way */
-body:has(.av) header.header,body:has(.av) #header,body:has(.av) .header-wrapper{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
 <style>
 .av{--wine:#4a1527;--deep:#2c0b17;--cream:#f7eddc;--paper:#fdf8ee;--ember:#ff7a4d;--ink:#24121a;background:var(--paper);color:var(--ink);font:400 18px/1.55 "Josefin Sans",Avenir,"Helvetica Neue",sans-serif;text-align:left;-webkit-font-smoothing:antialiased}
@@ -68,6 +66,23 @@ body:has(.av) header.header,body:has(.av) #header,body:has(.av) .header-wrapper{
 .av-about h2{font-size:clamp(34px,4.2vw,60px);line-height:1.06;color:var(--wine);max-width:15em}
 .av .av-about p{margin-top:18px;max-width:34em;font-size:clamp(19px,1.45vw,21px)}
 .av-about a{font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px}
+
+/* the shop's own sign-up box and footer, dressed to match */
+.fw-section:has(.av)>section{padding:0!important}
+.fw-section:has(.av) .wrapper{max-width:none!important;padding:0!important}
+html{scroll-behavior:smooth}
+body:has(.av){background:#2c0b17}
+body:has(.av) #fw-section-header{display:none!important}
+body:has(.av) .newsletter{background:#4a1527;color:#f7eddc;padding-top:clamp(60px,7vw,100px)!important;padding-bottom:clamp(60px,7vw,100px)!important}
+body:has(.av) .newsletter__heading{font:400 clamp(44px,5.6vw,76px)/1.05 "Yeseva One",Georgia,serif!important;color:#f7eddc!important;letter-spacing:0!important}
+body:has(.av) .newsletter__text,body:has(.av) .newsletter__text *{font:400 20px/1.5 "Josefin Sans",Avenir,sans-serif!important;color:#f7eddc!important}
+body:has(.av) .newsletter input{background:#f7eddc!important;color:#24121a!important;border:0!important;border-radius:999px!important;min-height:54px;padding:15px 24px 12px!important;font:400 18px/1.4 "Josefin Sans",Avenir,sans-serif!important}
+body:has(.av) .newsletter input::placeholder{color:#6f5560!important;opacity:1}
+body:has(.av) .newsletter button,body:has(.av) .newsletter .button{background:#ff7a4d!important;color:#2c0b17!important;border:0!important;border-radius:999px!important;min-height:54px;padding:15px 30px 12px!important;font:700 18px/1.4 "Josefin Sans",Avenir,sans-serif!important}
+body:has(.av) .footer{background:#2c0b17!important;color:#f7eddc!important;font-family:"Josefin Sans",Avenir,sans-serif!important}
+body:has(.av) .footer a,body:has(.av) .footer button,body:has(.av) .footer span,body:has(.av) .footer div,body:has(.av) .footer li{color:#f7eddc!important;font-family:"Josefin Sans",Avenir,sans-serif!important}
+body:has(.av) .footer__separator{border-color:rgba(247,237,220,.2)!important}
+#dibs{display:block;height:0}
 @media (max-width:860px){
 .av-hero{grid-template-columns:1fr;min-height:0}
 .av-pic{order:-1;min-height:0;aspect-ratio:4/4.3}
@@ -90,7 +105,7 @@ body:has(.av) header.header,body:has(.av) #header,body:has(.av) .header-wrapper{
  <section class="av-hero">
   <div class="av-say">
    <nav class="av-nav" aria-label="Page"><a href="#av-list">Shirts</a><a href="#av-about">About</a><a href="#dibs">First dibs</a><a href="https://www.instagram.com/ashandvino/" target="_blank" rel="noopener">Instagram</a></nav>
-   <h1 class="av-lock" aria-label="Ash &amp; Vino"><img src="https://chimneygriff.github.io/ash-and-vino/img/mark-cream.svg" alt="" width="320" height="406"><img src="https://chimneygriff.github.io/ash-and-vino/img/script-cream.svg" alt="Ash &amp; Vino" width="481" height="242"></h1>
+   <h1 class="av-lock"><img src="https://chimneygriff.github.io/ash-and-vino/img/mark-cream.svg" alt="" width="320" height="406"><img src="https://chimneygriff.github.io/ash-and-vino/img/script-cream.svg" alt="Ash &amp; Vino" width="481" height="242"></h1>
    <p class="av-tag">The simple pleasures in life</p>
    <p class="av-lede">Button ups for people who like a glass of wine and a joint.</p>
    <div class="av-btns"><a class="av-btn on" href="#av-list">See the shirts</a><a class="av-btn" href="#dibs">Get first dibs</a></div>
@@ -99,7 +114,7 @@ body:has(.av) header.header,body:has(.av) #header,body:has(.av) .header-wrapper{
  </section>
  <section class="av-list" id="av-list">
   <div class="av-wrap">
-   <div class="av-head"><h2>The list</h2><p>Every piece we've made. Nothing's for sale yet, but it's on the way back.</p></div>
+   <div class="av-head"><h2>The list</h2><p>Our shirts and shorts so far. Nothing's for sale yet, but they're on the way back.</p></div>
    <div class="av-grid">
     <article class="av-card"><div class="av-shot"><img src="https://chimneygriff.github.io/ash-and-vino/img/burn.webp" alt="Burn Baby Burn shirt, cream with burnt edges" loading="lazy"><img class="b m" src="https://chimneygriff.github.io/ash-and-vino/img/burn-back.webp" alt="Back of the Burn Baby Burn shirt" loading="lazy"><button class="av-flip" type="button" data-a="See the back" data-b="See the front">See the back</button></div><div class="av-row"><h3>Burn Baby Burn</h3><i></i><b>soon</b></div><p>Cream, with the edges burnt.</p></article>
     <article class="av-card"><div class="av-shot"><img src="https://chimneygriff.github.io/ash-and-vino/img/cabernet.webp" alt="Cabernet and Cann shirt, burgundy with wine glasses and leaves" loading="lazy"></div><div class="av-row"><h3>Cabernet and Cann</h3><i></i><b>soon</b></div><p>Burgundy. Wine glasses and weed leaves.</p></article>
@@ -112,7 +127,7 @@ body:has(.av) header.header,body:has(.av) #header,body:has(.av) .header-wrapper{
   </div></div>
   <div class="av-wrap">
    <div class="av-grid">
-    <article class="av-card"><div class="av-shot"><img src="https://chimneygriff.github.io/ash-and-vino/img/whiskey.webp" alt="Whiskey Please shirt, gold and orange swirls" loading="lazy"></div><div class="av-row"><h3>Whiskey Please</h3><i></i><b>soon</b></div><p>Goes down smooth. Swirls and yellow flowers.</p></article>
+    <article class="av-card"><div class="av-shot"><img src="https://chimneygriff.github.io/ash-and-vino/img/whiskey.webp" alt="Whiskey Please shirt, gold and orange swirls" loading="lazy"></div><div class="av-row"><h3>Whiskey Please</h3><i></i><b>soon</b></div><p>Goes down smooth. Orange and gold swirls.</p></article>
     <article class="av-card"><div class="av-shot"><img src="https://chimneygriff.github.io/ash-and-vino/img/fire.webp" alt="Fire Squad shirt, peach and mint with a coral collar" loading="lazy"><img class="b" src="https://chimneygriff.github.io/ash-and-vino/img/fire-2.webp" alt="Close-up of the leaf and 20XX Fire Squad on the chest" loading="lazy"><button class="av-flip" type="button" data-a="Up close" data-b="Back out">Up close</button></div><div class="av-row"><h3>Fire Squad</h3><i></i><b>soon</b></div><p>Peach and mint, leaf on the chest.</p></article>
     <article class="av-card"><div class="av-shot m"><img src="https://chimneygriff.github.io/ash-and-vino/img/know.webp" alt="They Don't Know shirt, deep blue floral with hidden nugs" loading="lazy"></div><div class="av-row"><h3>They Don't Know</h3><i></i><b>soon</b></div><p>Looks like flowers. It's nugs.</p></article>
    </div>
@@ -126,6 +141,7 @@ body:has(.av) header.header,body:has(.av) #header,body:has(.av) .header-wrapper{
   <img src="https://chimneygriff.github.io/ash-and-vino/img/mark-wine.svg" alt="" width="320" height="406" loading="lazy">
   <div><h2>Cannabis, wine and a good shirt</h2><p>We make button ups for the creatives, enthusiasts and connoisseurs who are into both. The prints are by Perry Porter, a painter and rapper known for his paint and sip events.</p><p>So pour a glass, light one up, or just come vibe with us. We're excited you're here.</p><p>Follow along at <a href="https://www.instagram.com/ashandvino/" target="_blank" rel="noopener">@ashandvino</a>. Ash &amp; Vino is a <a href="https://linktr.ee/chimneygriff" target="_blank" rel="noopener">chimneygriff</a> brand.</p></div>
  </div></section>
+ <div id="dibs"></div>
 </div>
 <script>
 document.querySelectorAll('.av-flip').forEach(function(b){b.addEventListener('click',function(){var s=b.parentNode,on=s.classList.toggle('flip');b.textContent=on?b.dataset.b:b.dataset.a;});});
