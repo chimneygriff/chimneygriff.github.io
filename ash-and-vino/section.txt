@@ -4,7 +4,7 @@
 .av *{box-sizing:border-box}
 .av img{display:block;max-width:100%}
 .av p{margin:0;font:inherit;color:inherit}
-.av h1,.av h2,.av h3{margin:0;font-family:"Yeseva One",Georgia,serif;font-weight:400;color:inherit;letter-spacing:0;text-transform:none}
+.av h1,.av h2,.av h3{margin:0;text-wrap:balance;font-family:"Yeseva One",Georgia,serif;font-weight:400;color:inherit;letter-spacing:0;text-transform:none}
 .av a{color:inherit}
 .av-wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 /* hero */
@@ -138,7 +138,7 @@ body:has(.av) .footer__separator{border-color:rgba(247,237,220,.2)!important}
   </div>
  </section>
  <section class="av-about" id="av-about"><div class="av-wrap">
-  <img src="https://chimneygriff.github.io/ash-and-vino/img/mark-wine.svg" alt="" width="320" height="406" loading="lazy">
+  <img src="https://chimneygriff.github.io/ash-and-vino/img/mark-wine.svg" alt="" width="320" height="406">
   <div><h2>Cannabis, wine and a good shirt</h2><p>We make button ups for the creatives, enthusiasts and connoisseurs who are into both. The prints are by Perry Porter, a painter and rapper known for his paint and sip events.</p><p>So pour a glass, light one up, or just come vibe with us. We're excited you're here.</p><p>Follow along at <a href="https://www.instagram.com/ashandvino/" target="_blank" rel="noopener">@ashandvino</a>. Ash &amp; Vino is a <a href="https://linktr.ee/chimneygriff" target="_blank" rel="noopener">chimneygriff</a> brand.</p></div>
  </div></section>
  <div id="dibs"></div>
