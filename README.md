@@ -8,4 +8,4 @@ The site for @chimneygriff.
 - `/ash-and-vino/` pictures and page code for the Ash & Vino shop
 - `merch/`: the chimneygriff merch page (coming soon, nothing for sale). Shared look in `cg.css`, font in `fonts/`.
 
-When chimneygriff.com points here: set it as the custom domain under Settings, Pages. Then swap chimneygriff.github.io for chimneygriff.com in the page heads, `robots.txt` and `sitemap.xml`.
+chimneygriff.com points here (the `CNAME` file sets that, so keep it). Old chimneygriff.github.io links forward to it, and the Ash & Vino shop still loads its pictures through them.

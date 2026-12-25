@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chimneygriff.github.io/sitemap.xml
+Sitemap: https://chimneygriff.com/sitemap.xml
